@@ -1,4 +1,3 @@
-using System.Net;
 using Asp.Versioning;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -7,6 +6,7 @@ using Umbraco.AuthorizedServices.Configuration;
 using Umbraco.AuthorizedServices.Exceptions;
 using Umbraco.AuthorizedServices.Models;
 using Umbraco.AuthorizedServices.Services;
+using Umbraco.Cms.Api.Common.Builders;
 using Umbraco.Cms.Core;
 
 namespace Umbraco.AuthorizedServices.Api.Management.Controllers.Service
@@ -15,6 +15,8 @@ namespace Umbraco.AuthorizedServices.Api.Management.Controllers.Service
     [ApiExplorerSettings(GroupName = Constants.ManagementApi.ServiceGroupName)]
     public class SendSampleRequestController : AuthorizedServiceControllerBase
     {
+        private const string SampleRequestFailedTitle = "The sample request failed";
+
         private readonly IAuthorizedServiceCaller _authorizedServiceCaller;
 
         public SendSampleRequestController(
@@ -27,7 +29,8 @@ namespace Umbraco.AuthorizedServices.Api.Management.Controllers.Service
 
         [HttpGet("{alias}/sample-request")]
         [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status502BadGateway)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> SendSampleRequest(string alias)
         {
             ServiceDetail serviceDetail = ServiceDetailOptions.Get(alias);
@@ -38,20 +41,33 @@ namespace Umbraco.AuthorizedServices.Api.Management.Controllers.Service
                 return Ok(responseAttempt.Result);
             }
 
-            if (responseAttempt.Exception is not null)
+            if (responseAttempt.Exception is AuthorizedServiceHttpException authorizedServiceHttpException)
             {
-                if (responseAttempt.Exception is AuthorizedServiceHttpException authorizedServiceHttpException)
-                {
-                    return StatusCode((int)authorizedServiceHttpException.StatusCode, authorizedServiceHttpException.Reason + ": " + authorizedServiceHttpException.Content);
-                }
-
-                if (responseAttempt.Exception is AuthorizedServiceException authorizedServiceException)
-                {
-                    return StatusCode((int)HttpStatusCode.InternalServerError, authorizedServiceException.Message);
-                }
+                // The provider's status is never passed through: the backoffice client reads a 401 as an
+                // expired login and a 403 as a missing permission. 502 is not intercepted by the client
+                // and says what happened. The provider's own status stays in the extensions.
+                var upstreamStatus = (int)authorizedServiceHttpException.StatusCode;
+                ProblemDetails problemDetails = new ProblemDetailsBuilder()
+                    .WithTitle(SampleRequestFailedTitle)
+                    .WithDetail($"{authorizedServiceHttpException.Reason}: {authorizedServiceHttpException.Content}")
+                    .WithExtension("upstreamStatus", upstreamStatus)
+                    .Build();
+                return ProblemResult(problemDetails, StatusCodes.Status502BadGateway);
             }
 
-            return StatusCode((int)HttpStatusCode.InternalServerError, "Could not complete the sample request due to an unexpected error");
+            string detail = responseAttempt.Exception is AuthorizedServiceException authorizedServiceException
+                ? authorizedServiceException.Message
+                : "Could not complete the sample request due to an unexpected error";
+
+            return ProblemResult(
+                new ProblemDetailsBuilder().WithTitle(SampleRequestFailedTitle).WithDetail(detail).Build(),
+                StatusCodes.Status500InternalServerError);
+        }
+
+        private static ObjectResult ProblemResult(ProblemDetails problemDetails, int statusCode)
+        {
+            problemDetails.Status = statusCode;
+            return new ObjectResult(problemDetails) { StatusCode = statusCode };
         }
     }
 }

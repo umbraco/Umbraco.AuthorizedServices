@@ -694,7 +694,7 @@ const x = "authorized-service", k = "authorized-service-root", Se = "AuthorizedS
     kind: "routable",
     alias: Se,
     name: "Authorized Service Workspace",
-    api: () => import("./workspace.context-bJ6LBuCU.js"),
+    api: () => import("./workspace.context-Bx_AL8_4.js"),
     meta: {
       entityType: x
     }
@@ -796,4 +796,4 @@ export {
   Se as W,
   $e as o
 };
-//# sourceMappingURL=index-B8SlSkwW.js.map
+//# sourceMappingURL=index-BWIODGWM.js.map

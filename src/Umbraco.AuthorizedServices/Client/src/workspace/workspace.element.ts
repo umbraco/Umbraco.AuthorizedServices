@@ -1,7 +1,8 @@
 import { UmbElementMixin } from "@umbraco-cms/backoffice/element-api";
 import { LitElement, customElement, html, css, state, when } from "@umbraco-cms/backoffice/external/lit";
 import { Service, type AuthorizedServiceDisplay } from "@umbraco-authorizedservices/generated";
-import { tryExecute } from "@umbraco-cms/backoffice/resources";
+import { tryExecute, UmbApiError } from "@umbraco-cms/backoffice/resources";
+import { truncateString } from "@umbraco-cms/backoffice/utils";
 import { UMB_NOTIFICATION_CONTEXT } from "@umbraco-cms/backoffice/notification";
 import { AUTHORIZED_SERVICES_WORKSPACE_CONTEXT } from "./workspace.context-token.js";
 
@@ -186,13 +187,39 @@ export class AuthorizedServiceWorkspaceEditorElement extends UmbElementMixin(Lit
         path: {
           alias: this._service!.alias
         }
-      })
-		);
+      }),
+      { disableNotifications: true }
+    );
 
     if (!data || error) {
+      // The server answers with ProblemDetails carrying the provider's reason and full body. The CMS
+      // notification is disabled so the editor gets one short toast; the full body goes in the response area.
+      const problemDetails = error && UmbApiError.isUmbApiError(error) ? error.problemDetails : undefined;
+      const detail = problemDetails?.detail;
+      // ASP.NET Core serializes ProblemDetails extensions at the top level of the body.
+      const upstreamStatus = (problemDetails as { upstreamStatus?: number } | undefined)?.upstreamStatus
+        ?? problemDetails?.extensions?.upstreamStatus;
+
+      let message: string;
+      if (detail && upstreamStatus) {
+        // The detail is "{Reason}: {provider body}", so the reason is everything before the first ": ".
+        const separatorIndex = detail.indexOf(": ");
+        const reason = separatorIndex > 0 ? detail.substring(0, separatorIndex) : "";
+        message = reason ? `${reason} (${upstreamStatus})` : `Provider responded with ${upstreamStatus}`;
+      } else {
+        message = detail ? truncateString(detail, 120) : error?.message ?? "The sample request did not complete.";
+      }
+
       this.#notificationContext?.peek("danger", {
-        data: { message: "The sample request did not complete: " + error?.message },
+        data: {
+          headline: problemDetails?.title ?? "The sample request failed",
+          message,
+        },
       });
+
+      if (detail) {
+        this._sampleRequestResponse = "Request: " + this._service!.sampleRequest + "\r\nError response: " + detail;
+      }
     }
     else {
       this._sampleRequestResponse = "Request: " + this._service!.sampleRequest + "\r\nResponse: " + JSON.stringify(data, null, 2);
