@@ -55,6 +55,14 @@ export type PagedViewModelOfAuthorizedServiceTreeItemResponseModel = {
     items: Array<AuthorizedServiceTreeItemResponseModel>;
 };
 
+export type ProblemDetails = {
+    type?: null | string;
+    title?: null | string;
+    status?: null | number | string;
+    detail?: null | string;
+    instance?: null | string;
+};
+
 export type RevokeAccess = {
     alias: string;
 };
@@ -124,8 +132,14 @@ export type GetServiceByAliasSampleRequestErrors = {
     /**
      * Internal Server Error
      */
-    500: unknown;
+    500: ProblemDetails;
+    /**
+     * Bad Gateway
+     */
+    502: ProblemDetails;
 };
+
+export type GetServiceByAliasSampleRequestError = GetServiceByAliasSampleRequestErrors[keyof GetServiceByAliasSampleRequestErrors];
 
 export type GetServiceByAliasSampleRequestResponses = {
     /**
