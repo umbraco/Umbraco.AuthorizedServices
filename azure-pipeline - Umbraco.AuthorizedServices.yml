@@ -17,8 +17,9 @@ parameters:
     type: boolean
     default: false
   # Both default to skip: skip removes the stage and its service connections at compile time. Queue with
-  # prerelease: prerelease to push to the MyGet pre-release feed through this project's own connection (below).
-  # NuGet.org releases still go through the classic release definition.
+  # prerelease: prerelease to push to the MyGet pre-release feed through this project's own connection (below),
+  # or release: public to push to nuget.org through the shared DXP NuGet connection (the template's default).
+  # The classic release definition can also push a build's package to nuget.org.
   - name: prerelease
     displayName: Prerelease
     type: string
@@ -49,6 +50,6 @@ extends:
     cache_nuget: ${{ parameters.cache_nuget }}
     prerelease: ${{ parameters.prerelease }}
     release: ${{ parameters.release }}
-    # This project isn't on the DXP team's shared connections; use its own MyGet pre-release connection
+    # The DXP team's MyGet connections aren't shared with this project; use its own MyGet pre-release connection
     nuget_prereleases_service_connection: 'MyGet Umbraco Pre-releases'
     sbom_generate: ${{ parameters.sbom_generate }}
