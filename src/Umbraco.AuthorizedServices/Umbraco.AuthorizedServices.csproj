@@ -30,6 +30,7 @@
 
   <!-- Umbraco packages -->
   <PropertyGroup>
+    <!-- Stable floor: 19 betas and RCs don't satisfy it. NuGet sorts 20.0.0 pre-releases below 20.0.0, so they do. -->
     <UmbracoCmsPackageVersion>[19.0.0, 20.0.0)</UmbracoCmsPackageVersion>
   </PropertyGroup>
 
