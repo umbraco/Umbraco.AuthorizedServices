@@ -16,8 +16,9 @@ parameters:
     displayName: Cache NuGet packages
     type: boolean
     default: false
-  # Releases aren't published from this pipeline yet, so both default to skip: skip removes the stage and
-  # its service connections at compile time. Switch to auto once the MyGet and NuGet connections are authorized.
+  # Both default to skip: skip removes the stage and its service connections at compile time. Queue with
+  # prerelease: prerelease to push to the MyGet pre-release feed through this project's own connection (below).
+  # NuGet.org releases still go through the classic release definition.
   - name: prerelease
     displayName: Prerelease
     type: string
@@ -48,4 +49,6 @@ extends:
     cache_nuget: ${{ parameters.cache_nuget }}
     prerelease: ${{ parameters.prerelease }}
     release: ${{ parameters.release }}
+    # This project isn't on the DXP team's shared connections; use its own MyGet pre-release connection
+    nuget_prereleases_service_connection: 'MyGet Umbraco Pre-releases'
     sbom_generate: ${{ parameters.sbom_generate }}

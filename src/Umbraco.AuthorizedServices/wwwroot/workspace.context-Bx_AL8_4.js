@@ -1,82 +1,83 @@
-var R = (e) => {
+var $ = (e) => {
   throw TypeError(e);
 };
-var C = (e, t, i) => t.has(e) || R("Cannot " + i);
-var p = (e, t, i) => (C(e, t, "read from private field"), i ? i.call(e) : t.get(e)), x = (e, t, i) => t.has(e) ? R("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), z = (e, t, i, s) => (C(e, t, "write to private field"), s ? s.call(e, i) : t.set(e, i), i);
-import { UmbWorkspaceRouteManager as F } from "@umbraco-cms/backoffice/workspace";
-import { UmbObjectState as G } from "@umbraco-cms/backoffice/observable-api";
-import { tryExecute as d } from "@umbraco-cms/backoffice/resources";
-import { UmbContextBase as J } from "@umbraco-cms/backoffice/class-api";
-import { A as I, S as v, W as $ } from "./index-BJOu1Tl7.js";
-import { UmbElementMixin as j } from "@umbraco-cms/backoffice/element-api";
-import { LitElement as Q, when as l, html as r, css as ee, state as O, customElement as te } from "@umbraco-cms/backoffice/external/lit";
-import { UMB_NOTIFICATION_CONTEXT as ie } from "@umbraco-cms/backoffice/notification";
-import { UmbContextToken as se } from "@umbraco-cms/backoffice/context-api";
-const ae = "AuthorizedServicesWorkspaceContext", N = new se(
-  ae,
+var z = (e, t, i) => t.has(e) || $("Cannot " + i);
+var p = (e, t, i) => (z(e, t, "read from private field"), i ? i.call(e) : t.get(e)), M = (e, t, i) => t.has(e) ? $("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), I = (e, t, i, s) => (z(e, t, "write to private field"), s ? s.call(e, i) : t.set(e, i), i);
+import { UmbWorkspaceRouteManager as j } from "@umbraco-cms/backoffice/workspace";
+import { UmbObjectState as Q } from "@umbraco-cms/backoffice/observable-api";
+import { tryExecute as d, UmbApiError as ee } from "@umbraco-cms/backoffice/resources";
+import { UmbContextBase as te } from "@umbraco-cms/backoffice/class-api";
+import { A as q, S as v, W as N } from "./index-BWIODGWM.js";
+import { UmbElementMixin as ie } from "@umbraco-cms/backoffice/element-api";
+import { LitElement as se, when as h, html as c, css as ae, state as O, customElement as oe } from "@umbraco-cms/backoffice/external/lit";
+import { truncateString as ne } from "@umbraco-cms/backoffice/utils";
+import { UMB_NOTIFICATION_CONTEXT as re } from "@umbraco-cms/backoffice/notification";
+import { UmbContextToken as ue } from "@umbraco-cms/backoffice/context-api";
+const ce = "AuthorizedServicesWorkspaceContext", K = new ue(
+  ce,
   void 0,
   (e) => {
     var t;
-    return ((t = e.getEntityType) == null ? void 0 : t.call(e)) === I;
+    return ((t = e.getEntityType) == null ? void 0 : t.call(e)) === q;
   }
 );
-var oe = Object.defineProperty, ne = Object.getOwnPropertyDescriptor, P = (e) => {
+var le = Object.defineProperty, he = Object.getOwnPropertyDescriptor, W = (e) => {
   throw TypeError(e);
-}, g = (e, t, i, s) => {
-  for (var u = s > 1 ? void 0 : s ? ne(t, i) : t, h = e.length - 1, E; h >= 0; h--)
-    (E = e[h]) && (u = (s ? E(t, i, u) : E(u)) || u);
-  return s && u && oe(t, i, u), u;
-}, w = (e, t, i) => t.has(e) || P("Cannot " + i), o = (e, t, i) => (w(e, t, "read from private field"), i ? i.call(e) : t.get(e)), b = (e, t, i) => t.has(e) ? P("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), M = (e, t, i, s) => (w(e, t, "write to private field"), t.set(e, i), i), n = (e, t, i) => (w(e, t, "access private method"), i), y, m, a, K, k, S, A, T, W, q, U, B, V, _, D, L, H, X, Z, Y;
-const re = "authorized-service-workspace";
-let f = class extends j(Q) {
+}, E = (e, t, i, s) => {
+  for (var a = s > 1 ? void 0 : s ? he(t, i) : t, u = e.length - 1, f; u >= 0; u--)
+    (f = e[u]) && (a = (s ? f(t, i, a) : f(a)) || a);
+  return s && a && le(t, i, a), a;
+}, w = (e, t, i) => t.has(e) || W("Cannot " + i), n = (e, t, i) => (w(e, t, "read from private field"), i ? i.call(e) : t.get(e)), b = (e, t, i) => t.has(e) ? W("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), P = (e, t, i, s) => (w(e, t, "write to private field"), t.set(e, i), i), r = (e, t, i) => (w(e, t, "access private method"), i), _, m, o, U, A, T, S, g, B, V, L, H, X, k, Z, D, Y, F, G, J;
+const pe = "authorized-service-workspace";
+let y = class extends ie(se) {
   constructor() {
-    super(), b(this, a), b(this, y), b(this, m), this._authenticationMethod = "None", this._sampleRequestResponse = void 0, b(
+    super(), b(this, o), b(this, _), b(this, m), this._authenticationMethod = "None", this._sampleRequestResponse = void 0, b(
       this,
-      k,
+      A,
       () => this._authenticationMethod === "OAuth1"
       /* OAuth1 */
     ), b(
       this,
-      S,
+      T,
       () => this._authenticationMethod === "OAuth2AuthorizationCode"
       /* OAuth2AuthorizationCode */
     ), b(
       this,
-      A,
+      S,
       () => this._authenticationMethod === "OAuth2ClientCredentials"
       /* OAuth2ClientCredentials */
     ), b(
       this,
-      T,
+      g,
       () => this._authenticationMethod === "ApiKey"
       /* ApiKey */
-    ), this.consumeContext(N, (e) => {
-      M(this, y, e), n(this, a, K).call(this);
-    }), this.consumeContext(ie, (e) => {
-      M(this, m, e);
+    ), this.consumeContext(K, (e) => {
+      P(this, _, e), r(this, o, U).call(this);
+    }), this.consumeContext(re, (e) => {
+      P(this, m, e);
     });
   }
   render() {
-    return r`
-      ${l(
+    return c`
+      ${h(
       this._service,
-      () => r`
+      () => c`
           <umb-workspace-editor headline="Authorized Services: ${this._service.displayName}" alias="AuthorizedServices.Workspace">
             <umb-body-layout header-transparent header-fit-height>
-                ${n(this, a, L).call(this, this._service)}
-                ${l(
-        this._service.canManuallyProvideToken && o(this, k).call(this),
-        () => n(this, a, H).call(this)
+                ${r(this, o, D).call(this, this._service)}
+                ${h(
+        this._service.canManuallyProvideToken && n(this, A).call(this),
+        () => r(this, o, Y).call(this)
       )}
-                ${l(
-        this._service.canManuallyProvideToken && (o(this, S).call(this) || o(this, A).call(this)),
-        () => n(this, a, X).call(this)
+                ${h(
+        this._service.canManuallyProvideToken && (n(this, T).call(this) || n(this, S).call(this)),
+        () => r(this, o, F).call(this)
       )}
-                ${l(
-        this._service.canManuallyProvideApiKey && o(this, T).call(this),
-        () => n(this, a, Z).call(this)
+                ${h(
+        this._service.canManuallyProvideApiKey && n(this, g).call(this),
+        () => r(this, o, G).call(this)
       )}
-                ${n(this, a, Y).call(this, this._service)}
+                ${r(this, o, J).call(this, this._service)}
               </umb-body-layout>
           </umb-workspace-editor>
         `
@@ -84,21 +85,21 @@ let f = class extends j(Q) {
     `;
   }
 };
-y = /* @__PURE__ */ new WeakMap();
+_ = /* @__PURE__ */ new WeakMap();
 m = /* @__PURE__ */ new WeakMap();
-a = /* @__PURE__ */ new WeakSet();
-K = function() {
-  o(this, y) && this.observe(o(this, y).data, (e) => {
+o = /* @__PURE__ */ new WeakSet();
+U = function() {
+  n(this, _) && this.observe(n(this, _).data, (e) => {
     e && (this._service = e, this._authenticationMethod = e.authenticationMethod);
   });
 };
-k = /* @__PURE__ */ new WeakMap();
-S = /* @__PURE__ */ new WeakMap();
 A = /* @__PURE__ */ new WeakMap();
 T = /* @__PURE__ */ new WeakMap();
-W = async function() {
+S = /* @__PURE__ */ new WeakMap();
+g = /* @__PURE__ */ new WeakMap();
+B = async function() {
   var e;
-  if (o(this, A).call(this)) {
+  if (n(this, S).call(this)) {
     const { data: t } = await d(
       this,
       v.postServiceOauth2ClientCredentials({
@@ -107,10 +108,10 @@ W = async function() {
         }
       })
     );
-    t && ((e = o(this, m)) == null || e.peek("positive", {
+    t && ((e = n(this, m)) == null || e.peek("positive", {
       data: { message: `The '${this._service.displayName}' service has been authorized.` }
-    }), n(this, a, _).call(this));
-  } else if (o(this, k).call(this)) {
+    }), r(this, o, k).call(this));
+  } else if (n(this, A).call(this)) {
     const { data: t } = await d(
       this,
       v.postServiceOauth1RequestToken({
@@ -123,7 +124,7 @@ W = async function() {
   } else
     location.href = this._service.authorizationUrl ?? "";
 };
-q = async function() {
+V = async function() {
   await d(
     this,
     v.postServiceRevoke({
@@ -131,11 +132,11 @@ q = async function() {
         alias: this._service.alias
       }
     })
-  ), n(this, a, _).call(this);
+  ), r(this, o, k).call(this);
 };
-U = async function() {
-  var s, u, h;
-  const e = (s = this.shadowRoot) == null ? void 0 : s.getElementById("inAccessToken"), t = (u = this.shadowRoot) == null ? void 0 : u.getElementById("inTokenSecret");
+L = async function() {
+  var s, a, u;
+  const e = (s = this.shadowRoot) == null ? void 0 : s.getElementById("inAccessToken"), t = (a = this.shadowRoot) == null ? void 0 : a.getElementById("inTokenSecret");
   if (!e || !t) return;
   const { error: i } = await d(
     this,
@@ -147,11 +148,11 @@ U = async function() {
       }
     })
   );
-  i || ((h = o(this, m)) == null || h.peek("positive", {
+  i || ((u = n(this, m)) == null || u.peek("positive", {
     data: { message: `The '${this._service.displayName}' service access token and token secret have been saved.` }
-  }), e.value = "", n(this, a, _).call(this));
+  }), e.value = "", r(this, o, k).call(this));
 };
-B = async function() {
+H = async function() {
   var i, s;
   const e = (i = this.shadowRoot) == null ? void 0 : i.getElementById("inAccessToken");
   if (!e) return;
@@ -164,11 +165,11 @@ B = async function() {
       }
     })
   );
-  t || ((s = o(this, m)) == null || s.peek("positive", {
+  t || ((s = n(this, m)) == null || s.peek("positive", {
     data: { message: `The '${this._service.displayName}' service access token has been saved.` }
-  }), e.value = "", n(this, a, _).call(this));
+  }), e.value = "", r(this, o, k).call(this));
 };
-V = async function() {
+X = async function() {
   var i, s;
   const e = (i = this.shadowRoot) == null ? void 0 : i.getElementById("inApiKey");
   if (!e) return;
@@ -181,16 +182,16 @@ V = async function() {
       }
     })
   );
-  t || ((s = o(this, m)) == null || s.peek("positive", {
+  t || ((s = n(this, m)) == null || s.peek("positive", {
     data: { message: `The '${this._service.displayName}' service API key has been saved.` }
-  }), e.value = "", n(this, a, _).call(this));
+  }), e.value = "", r(this, o, k).call(this));
 };
-_ = function() {
+k = function() {
   var e;
-  (e = o(this, y)) == null || e.load(this._service.alias);
+  (e = n(this, _)) == null || e.load(this._service.alias);
 };
-D = async function() {
-  var i;
+Z = async function() {
+  var i, s;
   this._sampleRequestResponse = void 0;
   const { data: e, error: t } = await d(
     this,
@@ -198,47 +199,62 @@ D = async function() {
       path: {
         alias: this._service.alias
       }
-    })
+    }),
+    { disableNotifications: !0 }
   );
-  !e || t ? (i = o(this, m)) == null || i.peek("danger", {
-    data: { message: "The sample request did not complete: " + (t == null ? void 0 : t.message) }
-  }) : this._sampleRequestResponse = "Request: " + this._service.sampleRequest + `\r
+  if (!e || t) {
+    const a = t && ee.isUmbApiError(t) ? t.problemDetails : void 0, u = a == null ? void 0 : a.detail, f = (a == null ? void 0 : a.upstreamStatus) ?? ((i = a == null ? void 0 : a.extensions) == null ? void 0 : i.upstreamStatus);
+    let R;
+    if (u && f) {
+      const x = u.indexOf(": "), C = x > 0 ? u.substring(0, x) : "";
+      R = C ? `${C} (${f})` : `Provider responded with ${f}`;
+    } else
+      R = u ? ne(u, 120) : (t == null ? void 0 : t.message) ?? "The sample request did not complete.";
+    (s = n(this, m)) == null || s.peek("danger", {
+      data: {
+        headline: (a == null ? void 0 : a.title) ?? "The sample request failed",
+        message: R
+      }
+    }), u && (this._sampleRequestResponse = "Request: " + this._service.sampleRequest + `\r
+Error response: ` + u);
+  } else
+    this._sampleRequestResponse = "Request: " + this._service.sampleRequest + `\r
 Response: ` + JSON.stringify(e, null, 2);
 };
-L = function(e) {
-  return r`
+D = function(e) {
+  return c`
       <uui-box headline="Status">
         <uui-tag size="s" slot="header-actions" color="${e.isAuthorized ? "positive" : "danger"}">
           ${e.isAuthorized ? "Authorized" : "Not Authorized"}
         </uui-tag>        
         <p><b>${e.displayName}</b> has been configured as an authorized service.</p>
-        ${l(
+        ${h(
     e.isAuthorized,
-    () => r`
+    () => c`
             <div>
-              ${l(
+              ${h(
       e.sampleRequest,
-      () => r`
+      () => c`
                   <uui-button
                     label="Verify Sample Request"
                     look="outline"
-                    @click=${n(this, a, D)}></uui-button>
+                    @click=${r(this, o, Z)}></uui-button>
                 `
     )}
-              ${l(
-      o(this, k).call(this) || o(this, S).call(this) || o(this, A).call(this),
-      () => r`
+              ${h(
+      n(this, A).call(this) || n(this, T).call(this) || n(this, S).call(this),
+      () => c`
                   <uui-button
                     label="Revoke Access"
                     look="primary"
                     color="danger"
-                    @click=${n(this, a, q)}></uui-button>
+                    @click=${r(this, o, V)}></uui-button>
                 `
     )}
 
-              ${l(
+              ${h(
       this._sampleRequestResponse,
-      () => r`
+      () => c`
                     <div id="sample-response">
                       <div>${this._sampleRequestResponse}</div>
                     </div>`
@@ -247,16 +263,16 @@ L = function(e) {
           `
   )}
 
-        ${l(
-    !e.isAuthorized && !o(this, T).call(this),
-    () => r`
+        ${h(
+    !e.isAuthorized && !n(this, g).call(this),
+    () => c`
             <div>
               <p>To authorize the service click to sign-in to the provider's portal, confirm the permission request and return to Umbraco.</p>
               <uui-button
                 label="Authorize Service"
                 look="primary"
                 color="positive"
-                @click=${n(this, a, W)}></uui-button>
+                @click=${r(this, o, B)}></uui-button>
             </div>
           `
   )}
@@ -264,8 +280,8 @@ L = function(e) {
       </uui-box>
       `;
 };
-H = function() {
-  return r`
+Y = function() {
+  return c`
        <uui-box headline="Provide OAuth1 Access Token and Token Secret">
           <p>Enter service access token and token secret</p>
           <p>This service is configured indicating that an access token and a token secret can be generated via the service's developer portal. Once you have obtained them you can copy and paste them here to authorize the service.</p>
@@ -284,15 +300,15 @@ H = function() {
                   label="Save"
                   look="primary"
                   color="positive"
-                  @click=${n(this, a, U)}></uui-button>
+                  @click=${r(this, o, L)}></uui-button>
               </div>
             </uui-form>
           </div>
        </uui-box>
     `;
 };
-X = function() {
-  return r`
+F = function() {
+  return c`
       <uui-box headline="Provide Token">
         <p>Enter service access token</p>
         <p>This service is configured indicating that a token can be generated via the service's developer portal. Once you have obtained one you can copy and paste it here to authorize the service.</p>
@@ -307,15 +323,15 @@ X = function() {
                 label="Save"
                 look="primary"
                 color="positive"
-                @click=${n(this, a, B)}></uui-button>
+                @click=${r(this, o, H)}></uui-button>
             </div>
           </uui-form>
         </div>
       </uui-box>
     `;
 };
-Z = function() {
-  return r`
+G = function() {
+  return c`
       <uui-box headline="Provide API Key">
         <p>Enter service API key</p>
         <p>
@@ -333,22 +349,22 @@ Z = function() {
                 label="Save"
                 look="primary"
                 color="positive"
-                @click=${n(this, a, V)}></uui-button>
+                @click=${r(this, o, X)}></uui-button>
             </div>
           </uui-form>
         </div>
       </uui-box>
     `;
 };
-Y = function(e) {
-  return r`
+J = function(e) {
+  return c`
       <uui-box headline="Settings">
         <uui-table>
           <uui-table-head>
             <uui-table-head-cell>Key</uui-table-head-cell>
             <uui-table-head-cell>Value</uui-table-head-cell>
           </uui-table-head>
-          ${Object.entries(e.settings).map(([t, i]) => r`<uui-table-row>
+          ${Object.entries(e.settings).map(([t, i]) => c`<uui-table-row>
               <uui-table-cell>${t}</uui-table-cell>
               <uui-table-cell>${i}</uui-table-cell>
             </uui-table-row>`)}
@@ -356,8 +372,8 @@ Y = function(e) {
       </uui-box>
     `;
 };
-f.styles = [
-  ee`
+y.styles = [
+  ae`
       uui-box + uui-box {
         margin-top: var(--uui-size-8);
       }
@@ -384,30 +400,30 @@ f.styles = [
       }
     `
 ];
-g([
+E([
   O()
-], f.prototype, "_service", 2);
-g([
+], y.prototype, "_service", 2);
+E([
   O()
-], f.prototype, "_authenticationMethod", 2);
-g([
+], y.prototype, "_authenticationMethod", 2);
+E([
   O()
-], f.prototype, "_sampleRequestResponse", 2);
-f = g([
-  te(re)
-], f);
-var c;
-class ye extends J {
+], y.prototype, "_sampleRequestResponse", 2);
+y = E([
+  oe(pe)
+], y);
+var l;
+class ge extends te {
   constructor(i) {
-    super(i, $);
-    x(this, c);
-    z(this, c, new G(void 0)), this.data = p(this, c).asObservable(), this.alias = p(this, c).asObservablePart((s) => s == null ? void 0 : s.alias), this.name = p(this, c).asObservablePart((s) => s == null ? void 0 : s.displayName), this.provideContext(N, this), this.workspaceAlias = $, this.routes = new F(i), this.routes.setRoutes([
+    super(i, N);
+    M(this, l);
+    I(this, l, new Q(void 0)), this.data = p(this, l).asObservable(), this.alias = p(this, l).asObservablePart((s) => s == null ? void 0 : s.alias), this.name = p(this, l).asObservablePart((s) => s == null ? void 0 : s.displayName), this.provideContext(K, this), this.workspaceAlias = N, this.routes = new j(i), this.routes.setRoutes([
       {
         path: "edit/:alias",
-        component: f,
-        setup: (s, u) => {
-          const h = u.match.params.alias;
-          this.load(h);
+        component: y,
+        setup: (s, a) => {
+          const u = a.match.params.alias;
+          this.load(u);
         }
       }
     ]);
@@ -417,25 +433,25 @@ class ye extends J {
       this,
       v.getServiceByAlias({ path: { alias: i } })
     );
-    s && p(this, c).update(s);
+    s && p(this, l).update(s);
   }
   getData() {
-    return p(this, c).getValue();
+    return p(this, l).getValue();
   }
   getEntityType() {
-    return I;
+    return q;
   }
   getName() {
     var i;
-    return (i = p(this, c).getValue()) == null ? void 0 : i.displayName;
+    return (i = p(this, l).getValue()) == null ? void 0 : i.displayName;
   }
   destroy() {
-    p(this, c).destroy(), super.destroy();
+    p(this, l).destroy(), super.destroy();
   }
 }
-c = new WeakMap();
+l = new WeakMap();
 export {
-  ye as AuthorizedServiceWorkspaceContext,
-  ye as api
+  ge as AuthorizedServiceWorkspaceContext,
+  ge as api
 };
-//# sourceMappingURL=workspace.context-Cw0injd0.js.map
+//# sourceMappingURL=workspace.context-Bx_AL8_4.js.map
